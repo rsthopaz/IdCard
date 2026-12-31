@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ID Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="scene" id="scene">
+      <button class="card" id="card" type="button" aria-label="ID card. Press to flip.">
+        <!-- FRONT -->
+        <section class="face front" aria-label="Front">
+          <img id="photo" src="assets/photo.jpg" alt="Photo of the card holder" class="photo">
+          <div class="front-tag">
+            <span class="tag-id" data-field="idNumber"></span>
+            <span class="tag-name" data-field="name"></span>
+          </div>
+          <div class="glare"></div>
+        </section>
+
+        <!-- BACK -->
+        <section class="face back" aria-label="Back">
+          <header class="back-head">
+            <h1 class="brand" data-field="org"></h1>
+            <svg class="mark" viewBox="0 0 60 40" aria-hidden="true">
+              <path d="M6 28c6-14 18-20 30-14 6 3 10 1 14-3-1 9-8 15-17 14-6 0-9-4-15-2-5 2-8 5-12 5z" fill="currentColor"/>
+              <circle cx="44" cy="10" r="3" fill="currentColor"/>
+              <path d="M10 34h40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </header>
+
+          <div class="qr-wrap">
+            <div id="qr" class="qr" role="img" aria-label="QR code"></div>
+            <span class="qr-hint">scan me</span>
+          </div>
+
+          <hr class="rule">
+
+          <ul class="info">
+            <li><span class="ico">&#9670;</span><span data-field="role"></span></li>
+            <li><span class="ico">@</span><span data-field="handle"></span></li>
+            <li><span class="ico">&#9993;</span><span data-field="email"></span></li>
+            <li><span class="ico">&#9742;</span><span data-field="phone"></span></li>
+          </ul>
+          <div class="glare"></div>
+        </section>
+      </button>
+    </div>
+
+    <nav class="actions">
+      <button type="button" id="flipBtn" class="btn">Flip card</button>
+      <button type="button" id="vcardBtn" class="btn btn-ghost">Save contact</button>
+    </nav>
+    <p class="hint">Tap the card to flip it, move your cursor over it to tilt it.</p>
+  </main>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
