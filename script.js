@@ -11,9 +11,13 @@ const CONFIG = {
   phone: "+62 812-0000-0000",
   website: "https://github.com/rsthopaz",
 
+  // shown on the back of the card
+  quote: "The best way to predict the future is to create it.",
+  quoteAuthor: "Peter Drucker",
+
   photo: "assets/photo.jpg",
   // "auto"   = a PNG with a transparent background stands in front of the grey arch,
-  //            a normal photo fills the arch
+  //            a normal photo fills the top of the card
   // "cutout" / "full" = force one of the two
   photoMode: "auto",
 
@@ -84,78 +88,35 @@ function qrTarget() {
   el.setAttribute("aria-label", `QR code linking to ${qrTarget()}`);
 })();
 
-/* ---------- swinging lanyard (a damped pendulum) ---------- */
-const lanyard = document.getElementById("lanyard");
-const wrap = document.querySelector(".card-wrap");
+/* ---------- flip + tilt toward the cursor ---------- */
+const scene = document.getElementById("scene");
 const card = document.getElementById("card");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let angle = reduceMotion ? 0 : 9;   // degrees; starts swinging on load
-let velocity = 0;                   // degrees / second
-const STIFFNESS = 22;
-const DAMPING = 1.9;
-let dragging = false;
-
-function step(dt) {
-  if (!dragging) {
-    velocity += (-STIFFNESS * angle - DAMPING * velocity) * dt;
-    angle += velocity * dt;
-  }
-  lanyard.style.setProperty("--swing", `${angle.toFixed(3)}deg`);
-  // the card turns a little on its clip while swinging, and the light slides across it
-  wrap.style.setProperty("--twist", `${(velocity * -0.12).toFixed(3)}deg`);
-  card.style.setProperty("--sheen", `${50 + angle * 5}%`);
-}
-
-let last = performance.now();
-(function loop(now) {
-  const dt = Math.min((now - last) / 1000, 1 / 30);
-  last = now;
-  step(dt);
-  requestAnimationFrame(loop);
-})(last);
-
-const push = (v) => { if (!reduceMotion) velocity += v; };
-
-/* ---------- flip ---------- */
-function flip() {
-  card.classList.toggle("flipped");
-  push(card.classList.contains("flipped") ? 55 : -55);
-}
+const flip = () => card.classList.toggle("flipped");
+card.addEventListener("click", flip);
 document.getElementById("flipBtn").addEventListener("click", flip);
 
-// drag to swing; a click (no real movement) flips
-let startX = 0, startAngle = 0, lastX = 0, lastT = 0, moved = false;
-const pivotDistance = () => card.getBoundingClientRect().top - lanyard.getBoundingClientRect().top + 200;
-
-card.addEventListener("pointerdown", (e) => {
-  dragging = true;
-  moved = false;
-  startX = lastX = e.clientX;
-  lastT = performance.now();
-  startAngle = angle;
-  card.setPointerCapture(e.pointerId);
+document.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse" || reduceMotion) return;
+  const r = scene.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;   // 0..1 over the card
+  const y = (e.clientY - r.top) / r.height;
+  const inside = x >= -0.15 && x <= 1.15 && y >= -0.1 && y <= 1.1;
+  if (!inside) return resetTilt();
+  card.classList.add("tilting");
+  card.style.setProperty("--ry", `${(x - 0.5) * 22}deg`);
+  card.style.setProperty("--rx", `${(0.5 - y) * 16}deg`);
+  const gx = card.classList.contains("flipped") ? 100 - x * 100 : x * 100;
+  card.style.setProperty("--gx", `${gx}%`);
+  card.style.setProperty("--gy", `${y * 100}%`);
 });
-card.addEventListener("pointermove", (e) => {
-  if (!dragging) return;
-  const dx = e.clientX - startX;
-  if (Math.abs(dx) > 5) moved = true;
-  if (!moved) return;
-  const target = startAngle + (Math.atan2(dx, pivotDistance()) * 180) / Math.PI;
-  angle = Math.max(-35, Math.min(35, target));
-  const now = performance.now();
-  const t = Math.max(now - lastT, 1) / 1000;
-  velocity = ((Math.atan2(e.clientX - lastX, pivotDistance()) * 180) / Math.PI) / t;
-  lastX = e.clientX;
-  lastT = now;
-});
-const release = () => { dragging = false; };
-card.addEventListener("pointerup", release);
-card.addEventListener("pointercancel", release);
-card.addEventListener("click", (e) => {
-  if (moved) { e.preventDefault(); moved = false; return; }
-  flip();
-});
+function resetTilt() {
+  card.classList.remove("tilting");
+  card.style.setProperty("--rx", "0deg");
+  card.style.setProperty("--ry", "0deg");
+}
+document.addEventListener("pointerleave", resetTilt);
 
 // open with #back to start on the back side
 if (location.hash === "#back") {

@@ -6,7 +6,7 @@
   <title>ID Card</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,51 +19,31 @@
   </svg>
 
   <main class="stage">
-    <div class="lanyard" id="lanyard">
-      <div class="strap"><span class="rivet"></span></div>
-
-      <svg class="clip" viewBox="0 0 60 96" aria-hidden="true">
-        <defs>
-          <linearGradient id="steel" x1="0" x2="1">
-            <stop offset="0" stop-color="#8d9196"/>
-            <stop offset=".35" stop-color="#f4f5f6"/>
-            <stop offset=".6" stop-color="#b9bdc2"/>
-            <stop offset="1" stop-color="#6f7378"/>
-          </linearGradient>
-        </defs>
-        <ellipse cx="30" cy="12" rx="17" ry="9" fill="none" stroke="url(#steel)" stroke-width="5"/>
-        <rect x="23" y="20" width="14" height="22" rx="5" fill="url(#steel)"/>
-        <rect x="27" y="40" width="6" height="8" fill="url(#steel)"/>
-        <path d="M30 48c-10 2-14 12-12 22 2 12 20 12 23 1 2-7 0-14-5-18" fill="none" stroke="url(#steel)" stroke-width="5" stroke-linecap="round"/>
-        <path d="M36 53l-6 8" stroke="#7d8186" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-
-      <div class="card-wrap">
+    <div class="scene" id="scene">
+      <div class="floater">
         <button class="card" id="card" type="button" aria-label="ID card. Press to turn it around.">
 
           <!-- FRONT -->
           <section class="face front" id="front">
-            <span class="slot"></span>
-            <svg class="shapes" viewBox="0 0 320 480" preserveAspectRatio="none" aria-hidden="true">
-              <path class="accent" d="M222 0H320V138C292 134 276 108 264 72 254 40 242 14 222 0Z"/>
-            </svg>
-
-            <div class="brand"><svg><use href="#logo"/></svg><span data-field="org"></span></div>
-
             <div class="photo-zone">
               <div class="arch"></div>
               <img id="photo" alt="Photo of the card holder">
             </div>
 
             <svg class="shapes top" viewBox="0 0 320 480" preserveAspectRatio="none" aria-hidden="true">
-              <path fill="#fff" d="M0 292H140C186 292 196 334 246 334H320V480H0Z"/>
-              <path class="dark" d="M320 340C276 342 254 366 232 404 208 446 176 472 120 480H320Z"/>
+              <path fill="#fff" d="M0 288H128C174 288 186 324 236 324H320V480H0Z"/>
+              <path class="dark" d="M320 402C282 402 260 422 244 446 232 464 212 478 176 480H320Z"/>
             </svg>
 
             <div class="who">
               <h1 class="name" data-field="name"></h1>
-              <span class="bar"></span>
               <p class="role" data-field="role"></p>
+              <span class="bar"></span>
+              <ul class="info">
+                <li><span class="k">Handle</span><span data-field="handle"></span></li>
+                <li><span class="k">Email</span><span data-field="email"></span></li>
+                <li><span class="k">Phone</span><span data-field="phone"></span></li>
+              </ul>
             </div>
             <p class="id">ID #<span data-field="idNumber"></span></p>
             <div class="sheen"></div>
@@ -71,27 +51,22 @@
 
           <!-- BACK -->
           <section class="face back">
-            <span class="slot"></span>
             <svg class="shapes" viewBox="0 0 320 480" preserveAspectRatio="none" aria-hidden="true">
               <path class="accent" d="M0 408C40 404 68 424 84 448 96 466 110 476 136 480H0Z"/>
             </svg>
             <svg class="watermark" aria-hidden="true"><use href="#logo"/></svg>
 
-            <div class="back-head">
-              <div class="brand light"><svg><use href="#logo"/></svg><span data-field="org"></span></div>
-            </div>
+            <div class="brand"><svg><use href="#logo"/></svg><span data-field="org"></span></div>
 
             <div class="qr-box">
               <div id="qr" class="qr" role="img" aria-label="QR code"></div>
             </div>
             <p class="qr-hint">Scan to view my card</p>
 
-            <ul class="info">
-              <li><span class="k">Role</span><span data-field="role"></span></li>
-              <li><span class="k">Handle</span><span data-field="handle"></span></li>
-              <li><span class="k">Email</span><span data-field="email"></span></li>
-              <li><span class="k">Phone</span><span data-field="phone"></span></li>
-            </ul>
+            <figure class="quote">
+              <blockquote data-field="quote"></blockquote>
+              <figcaption data-field="quoteAuthor"></figcaption>
+            </figure>
             <div class="sheen"></div>
           </section>
         </button>
@@ -99,7 +74,7 @@
     </div>
 
     <div class="controls">
-      <p class="hint">Click the card to turn it around · drag it to swing</p>
+      <p class="hint">Click the card to turn it around</p>
       <nav class="actions">
         <button type="button" id="flipBtn" class="btn">Turn card</button>
         <button type="button" id="vcardBtn" class="btn btn-ghost">Save contact</button>
