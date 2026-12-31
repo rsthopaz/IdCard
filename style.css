@@ -62,9 +62,9 @@ body {
   transform-style: preserve-3d;
   transform: rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip)));
   transition: transform .9s cubic-bezier(.34, 1.4, .5, 1);
-  font: inherit;
-  color: inherit;
-  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .card.tilting { transition: transform .15s ease-out; }
 .card.flipped { --flip: 180deg; }
@@ -111,7 +111,12 @@ body {
   inset: 0;
   background: linear-gradient(160deg, #ececee, #dfe0e3);
 }
-#photo { position: absolute; display: block; }
+#photo {
+  position: absolute;
+  display: block;
+  pointer-events: none;      /* never start a native image drag: that swallows the click */
+  -webkit-user-drag: none;
+}
 
 /* full photo: fills the top of the card */
 .front.full #photo {

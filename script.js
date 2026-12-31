@@ -95,6 +95,9 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const flip = () => card.classList.toggle("flipped");
 card.addEventListener("click", flip);
+card.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+});
 document.getElementById("flipBtn").addEventListener("click", flip);
 
 document.addEventListener("pointermove", (e) => {

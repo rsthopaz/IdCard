@@ -21,13 +21,13 @@
   <main class="stage">
     <div class="scene" id="scene">
       <div class="floater">
-        <button class="card" id="card" type="button" aria-label="ID card. Press to turn it around.">
+        <div class="card" id="card" role="button" tabindex="0" aria-label="ID card. Press to turn it around.">
 
           <!-- FRONT -->
           <section class="face front" id="front">
             <div class="photo-zone">
               <div class="arch"></div>
-              <img id="photo" alt="Photo of the card holder">
+              <img id="photo" alt="Photo of the card holder" draggable="false">
             </div>
 
             <svg class="shapes top" viewBox="0 0 320 480" preserveAspectRatio="none" aria-hidden="true">
@@ -69,7 +69,7 @@
             </figure>
             <div class="sheen"></div>
           </section>
-        </button>
+        </div>
       </div>
     </div>
 
